@@ -1,0 +1,163 @@
+{%- comment -%}
+  footer.liquid
+  4-column dark footer: logo+social, quick links, customer service, newsletter.
+  Bottom bar: copyright, legal links, payment icons.
+{%- endcomment -%}
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+
+    <div class="site-footer__grid">
+
+      {%- comment -%} Column 1: Logo + tagline + social {%- endcomment -%}
+      <div class="footer-col">
+        <div class="footer-col__logo">
+          {%- if settings.logo_dark -%}
+            <img
+              src="{{ settings.logo_dark | image_url: width: 200 }}"
+              alt="{{ shop.name }}"
+              width="{{ settings.logo_width }}"
+              loading="lazy"
+              style="filter:brightness(0) invert(1);"
+            >
+          {%- elsif settings.logo -%}
+            <img
+              src="{{ settings.logo | image_url: width: 200 }}"
+              alt="{{ shop.name }}"
+              width="{{ settings.logo_width }}"
+              loading="lazy"
+              style="filter:brightness(0) invert(1);"
+            >
+          {%- else -%}
+            ELITE<span style="color:var(--color-accent)">HOOPER</span>™
+          {%- endif -%}
+        </div>
+        <p class="footer-col__tagline">{{ 'footer.brand_tagline' | t }}</p>
+
+        <div class="social-links">
+          {%- if settings.social_instagram != blank -%}
+            <a href="{{ settings.social_instagram }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if settings.social_tiktok != blank -%}
+            <a href="{{ settings.social_tiktok }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.27a8.17 8.17 0 004.79 1.53V7.37a4.85 4.85 0 01-1.02-.68z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if settings.social_facebook != blank -%}
+            <a href="{{ settings.social_facebook }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if settings.social_youtube != blank -%}
+            <a href="{{ settings.social_youtube }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/>
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0A0A0A"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Column 2: Quick Links {%- endcomment -%}
+      <div class="footer-col">
+        <p class="footer-col__title">{{ 'footer.quick_links_title' | t }}</p>
+        <ul class="footer-col__list" role="list">
+          <li><a href="{{ routes.root_url }}" class="footer-col__link">דף הבית</a></li>
+          <li><a href="/collections/all" class="footer-col__link">כל המוצרים</a></li>
+          <li><a href="/collections/compression-tops" class="footer-col__link">קומפרשן עליון</a></li>
+          <li><a href="/collections/basketball-shoes" class="footer-col__link">נעלי כדורסל</a></li>
+          <li><a href="/collections/sale" class="footer-col__link" style="color:var(--color-accent);">מבצע</a></li>
+          <li><a href="/pages/our-story" class="footer-col__link">הסיפור שלנו</a></li>
+        </ul>
+      </div>
+
+      {%- comment -%} Column 3: Customer Service {%- endcomment -%}
+      <div class="footer-col">
+        <p class="footer-col__title">{{ 'footer.customer_service_title' | t }}</p>
+        <ul class="footer-col__list" role="list">
+          <li><a href="/pages/contact" class="footer-col__link">{{ 'footer.contact' | t }}</a></li>
+          <li><a href="/pages/shipping-policy" class="footer-col__link">{{ 'footer.shipping_policy' | t }}</a></li>
+          <li><a href="/pages/return-policy" class="footer-col__link">{{ 'footer.return_policy' | t }}</a></li>
+          <li><a href="/pages/faq" class="footer-col__link">{{ 'footer.faq' | t }}</a></li>
+          <li>
+            <a href="/a/order-status" class="footer-col__link">{{ 'footer.order_tracking' | t }}</a>
+          </li>
+        </ul>
+      </div>
+
+      {%- comment -%} Column 4: Newsletter {%- endcomment -%}
+      <div class="footer-col">
+        <p class="footer-col__title">{{ 'footer.newsletter_title' | t }}</p>
+        <p style="font-size:0.875rem;color:rgba(245,245,240,0.5);margin-block-end:16px;line-height:1.6;">
+          קבל גישה ראשונה למבצעים ולמוצרים החדשים.
+        </p>
+
+        {%- form 'customer', id: 'footer-newsletter-form', class: 'js-newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,footer">
+          <div class="footer-newsletter">
+            <input
+              type="email"
+              name="contact[email]"
+              placeholder="{{ 'newsletter.email_placeholder' | t }}"
+              required
+              autocomplete="email"
+            >
+            <button type="submit" class="btn btn--primary btn--sm">{{ 'newsletter.submit' | t }}</button>
+          </div>
+        {%- endform -%}
+
+        <p class="newsletter-form__privacy" style="color:rgba(245,245,240,0.3);">
+          {{ 'newsletter.privacy_note' | t }}
+        </p>
+      </div>
+
+    </div>
+
+    {%- comment -%} Bottom Bar {%- endcomment -%}
+    <div class="footer-bottom">
+      <p class="footer-bottom__copyright">
+        {{ 'footer.copyright' | t: year: 'now' | date: '%Y' }}
+      </p>
+
+      <div class="footer-payment" aria-label="{{ 'footer.payment_methods_label' | t }}">
+        {%- comment -%} Payment method icons — use Shopify's built-in enabled_payment_types {%- endcomment -%}
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_img_url | img_tag: type, 'payment-icon' }}
+        {%- endfor -%}
+      </div>
+
+      <div class="footer-bottom__links">
+        <a href="/policies/privacy-policy" class="footer-bottom__link">{{ 'footer.privacy' | t }}</a>
+        <a href="/policies/terms-of-service" class="footer-bottom__link">{{ 'footer.terms' | t }}</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "פוטר",
+  "limit": 1,
+  "settings": [],
+  "presets": [
+    {
+      "name": "פוטר"
+    }
+  ]
+}
+{% endschema %}

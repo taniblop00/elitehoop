@@ -1,0 +1,319 @@
+{%- comment -%}
+  product-main.liquid
+  Full product page section: gallery + info, options, ATC, accordion, trust badges.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign color_option_index = nil
+  assign size_option_index  = nil
+
+  for option in product.options_with_values
+    assign opt_lower = option.name | downcase
+    if opt_lower == 'צבע' or opt_lower == 'color' or opt_lower == 'colour'
+      assign color_option_index = forloop.index0
+    endif
+    if opt_lower == 'מידה' or opt_lower == 'size'
+      assign size_option_index = forloop.index0
+    endif
+  endfor
+
+  assign on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign on_sale = true
+    assign save_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price
+  endif
+-%}
+
+<section class="product-page" id="product-{{ product.id }}">
+  <div class="container">
+    <div class="product-page__inner">
+
+      {%- comment -%} ===== GALLERY ===== {%- endcomment -%}
+      <div class="product-gallery">
+
+        {%- comment -%} Thumbnails (RTL: right side on desktop) {%- endcomment -%}
+        <div class="product-gallery__thumbs">
+          {%- for image in product.images -%}
+            <img
+              class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+              src="{{ image | image_url: width: 144 }}"
+              data-src="{{ image | image_url: width: 1200 }}"
+              alt="{{ image.alt | default: product.title | escape }}"
+              width="72"
+              height="96"
+              loading="lazy"
+              tabindex="0"
+              role="button"
+              aria-label="{{ 'accessibility.product_image' | t }} {{ forloop.index }}"
+            >
+          {%- endfor -%}
+        </div>
+
+        {%- comment -%} Main image {%- endcomment -%}
+        <div class="product-gallery__main">
+          {%- if product.featured_image -%}
+            <img
+              class="product-gallery__main-img"
+              src="{{ product.featured_image | image_url: width: 900 }}"
+              srcset="
+                {{ product.featured_image | image_url: width: 600 }} 600w,
+                {{ product.featured_image | image_url: width: 900 }} 900w,
+                {{ product.featured_image | image_url: width: 1200 }} 1200w
+              "
+              sizes="(max-width:1024px) 100vw, 50vw"
+              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+              width="900"
+              height="1200"
+              loading="eager"
+              fetchpriority="high"
+            >
+          {%- else -%}
+            <div style="width:100%;height:100%;background:#F0F0EF;"></div>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+      {%- comment -%} ===== PRODUCT INFO ===== {%- endcomment -%}
+      <div class="product-info">
+
+        {%- comment -%} Reviews anchor {%- endcomment -%}
+        <div class="product-info__reviews">
+          <div class="product-info__stars" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              {%- render 'icon-star' -%}
+            {%- endfor -%}
+          </div>
+          <a href="#product-reviews" class="product-info__review-count">
+            {{ 'product.reviews_count' | t: count: product.metafields.reviews.rating_count | default: '0 ביקורות' }}
+          </a>
+        </div>
+
+        {%- comment -%} Title {%- endcomment -%}
+        <h1 class="product-info__title">{{ product.title }}</h1>
+
+        {%- comment -%} Price {%- endcomment -%}
+        <div class="product-info__price-row">
+          <span class="product-info__price{% if on_sale %} product-info__price--sale{% endif %}">
+            {{ current_variant.price | money }}
+          </span>
+          {%- if on_sale -%}
+            <span class="product-info__compare-price">{{ current_variant.compare_at_price | money }}</span>
+            <span class="product-info__save">-{{ save_pct }}%</span>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Product Form {%- endcomment -%}
+        {%- form 'product', product, id: 'product-form', class: 'js-product-form' -%}
+
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- comment -%} Color option {%- endcomment -%}
+          {%- if color_option_index != nil -%}
+            {%- assign color_opt = product.options_with_values[color_option_index] -%}
+            <div class="product-option">
+              <div class="product-option__header">
+                <span class="product-option__name">{{ color_opt.name }}</span>
+                <span class="product-option__selected js-selected-color-label">
+                  {{ current_variant.options[color_option_index] }}
+                </span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                {%- render 'color-swatch', option: color_opt, product: product -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Size option {%- endcomment -%}
+          {%- if size_option_index != nil -%}
+            {%- assign size_opt = product.options_with_values[size_option_index] -%}
+            <div class="product-option">
+              <div class="product-option__header">
+                <span class="product-option__name">{{ size_opt.name }}</span>
+                <span class="product-option__selected js-selected-size-label">
+                  {{ current_variant.options[size_option_index] }}
+                </span>
+                <button type="button" class="product-option__size-guide js-size-guide-open">
+                  {{ 'product.size_guide' | t }}
+                </button>
+              </div>
+              <div class="size-grid">
+                {%- for value in size_opt.values -%}
+                  {%- liquid
+                    assign v_available = false
+                    for variant in product.variants
+                      if variant.options contains value
+                        if variant.available
+                          assign v_available = true
+                        endif
+                        assign v_id = variant.id
+                      endif
+                    endfor
+                  -%}
+                  <button
+                    type="button"
+                    class="size-btn js-size-btn{% if value == current_variant.options[size_option_index] %} is-selected{% endif %}{% unless v_available %} is-disabled{% endunless %}"
+                    data-variant-id="{{ v_id }}"
+                    {% unless v_available %}disabled aria-disabled="true"{% endunless %}
+                    aria-label="{{ value }}{% unless v_available %} — {{ 'product_card.sold_out' | t }}{% endunless %}"
+                  >{{ value }}</button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Quantity + ATC {%- endcomment -%}
+          <div class="product-atc">
+            <div class="product-atc__qty-row">
+              <span class="product-atc__qty-label">{{ 'product.quantity' | t }}</span>
+              <div class="qty-control">
+                <button type="button" class="qty-btn js-qty-decrease" aria-label="{{ 'cart.decrease' | t }}">−</button>
+                <input
+                  type="number"
+                  name="quantity"
+                  class="qty-value"
+                  value="1"
+                  min="1"
+                  style="border:none;text-align:center;width:40px;"
+                  aria-label="{{ 'product.quantity' | t }}"
+                >
+                <button type="button" class="qty-btn js-qty-increase" aria-label="{{ 'cart.increase' | t }}">+</button>
+              </div>
+            </div>
+
+            <div class="product-atc__buttons">
+              {%- if current_variant.available -%}
+                <button type="submit" class="btn btn--primary btn--full btn--lg js-atc-btn" id="product-atc-btn">
+                  {{ 'product.add_to_cart' | t }}
+                </button>
+                <a href="{{ current_variant | payment_button }}" class="btn btn--dark btn--full btn--lg">
+                  {{ 'product.buy_now' | t }}
+                </a>
+              {%- else -%}
+                <button type="button" class="btn btn--secondary btn--full btn--lg" disabled>
+                  {{ 'product.sold_out' | t }}
+                </button>
+              {%- endif -%}
+            </div>
+          </div>
+
+        {%- endform -%}
+
+        {%- comment -%} Trust badges {%- endcomment -%}
+        <div class="product-trust">
+          <div class="product-trust__item">
+            {%- render 'icon-truck' -%}
+            <span>{{ 'product.trust_shipping' | t }}</span>
+          </div>
+          <div class="product-trust__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+            </svg>
+            <span>{{ 'product.trust_returns' | t }}</span>
+          </div>
+          <div class="product-trust__item">
+            {%- render 'icon-lock' -%}
+            <span>{{ 'product.trust_secure' | t }}</span>
+          </div>
+        </div>
+
+        {%- comment -%} Accordion: description, size chart, care, shipping {%- endcomment -%}
+        <div class="accordion">
+
+          {%- if product.description != blank -%}
+            <div class="accordion__item">
+              <button class="accordion__trigger" aria-expanded="false">
+                {{ 'product.description_tab' | t }}
+                <span class="accordion__icon">
+                  {%- render 'icon-arrow', direction: 'chevron-down' -%}
+                </span>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__inner">{{ product.description }}</div>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              {{ 'product.size_chart_tab' | t }}
+              <span class="accordion__icon">
+                {%- render 'icon-arrow', direction: 'chevron-down' -%}
+              </span>
+            </button>
+            <div class="accordion__content">
+              <div class="accordion__inner">
+                <table class="size-table">
+                  <thead>
+                    <tr>
+                      <th>מידה</th><th>גובה (ס"מ)</th><th>משקל (ק"ג)</th><th>חזה (ס"מ)</th><th>מותן (ס"מ)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>XS</td><td>155–163</td><td>50–60</td><td>80–87</td><td>65–72</td></tr>
+                    <tr><td>S</td><td>163–170</td><td>60–70</td><td>87–94</td><td>72–79</td></tr>
+                    <tr><td>M</td><td>170–177</td><td>70–80</td><td>94–101</td><td>79–86</td></tr>
+                    <tr><td>L</td><td>177–184</td><td>80–92</td><td>101–108</td><td>86–93</td></tr>
+                    <tr><td>XL</td><td>184–191</td><td>92–105</td><td>108–117</td><td>93–102</td></tr>
+                    <tr><td>XXL</td><td>191–198</td><td>105–120</td><td>117–127</td><td>102–112</td></tr>
+                  </tbody>
+                </table>
+                <p class="size-guide-modal__tip">{{ 'size_guide.tip' | t }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              {{ 'product.care_tab' | t }}
+              <span class="accordion__icon">
+                {%- render 'icon-arrow', direction: 'chevron-down' -%}
+              </span>
+            </button>
+            <div class="accordion__content">
+              <div class="accordion__inner">
+                <p>כביסה עדינה עד 30°C. אין להשתמש במייבש. אין לגהץ. אין לנקות בניקוי יבש. כביסה בהיפוך.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              {{ 'product.shipping_tab' | t }}
+              <span class="accordion__icon">
+                {%- render 'icon-arrow', direction: 'chevron-down' -%}
+              </span>
+            </button>
+            <div class="accordion__content">
+              <div class="accordion__inner">
+                <p><strong>משלוח חינם</strong> בהזמנות מעל ₪200.</p>
+                <p>זמן משלוח: 3–7 ימי עסקים לישראל. בינלאומי: 7–14 ימים.</p>
+                <p><strong>החזרות:</strong> עד 30 יום ממועד הקבלה, במוצרים שלא נעשה בהם שימוש.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} Size guide modal (separate snippet for cleanliness) {%- endcomment -%}
+{%- render 'size-guide-modal' -%}
+
+{% schema %}
+{
+  "name": "דף מוצר ראשי",
+  "limit": 1,
+  "settings": [],
+  "presets": [
+    {
+      "name": "דף מוצר ראשי"
+    }
+  ]
+}
+{% endschema %}

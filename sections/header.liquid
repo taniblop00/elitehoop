@@ -1,0 +1,210 @@
+{%- comment -%}
+  header.liquid
+  Sticky header: transparent on hero → opaque on scroll.
+  RTL layout: Nav right, Logo center, Icons left.
+  Mega-menu on hover for top-level nav items with children.
+  Mobile: hamburger toggle → slide-in drawer.
+{%- endcomment -%}
+
+{%- liquid
+  assign main_menu = linklists[section.settings.menu]
+-%}
+
+{%- comment -%} Search overlay (global) {%- endcomment -%}
+<div class="search-overlay" id="search-overlay" role="search" aria-label="חיפוש">
+  <form class="search-overlay__form" action="{{ routes.search_url }}" method="get">
+    <input
+      type="search"
+      name="q"
+      class="search-overlay__input"
+      placeholder="{{ 'header.search_placeholder' | t }}"
+      aria-label="{{ 'header.search_placeholder' | t }}"
+      autocomplete="off"
+    >
+    <button type="button" class="search-overlay__close js-search-close" aria-label="{{ 'general.close' | t }}">
+      {%- render 'icon-close' -%}
+    </button>
+  </form>
+</div>
+
+{%- comment -%} Mobile Menu Overlay {%- endcomment -%}
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" aria-hidden="true"></div>
+
+{%- comment -%} Mobile Menu Drawer {%- endcomment -%}
+<nav class="mobile-menu" id="mobile-menu" aria-label="תפריט ניווט ראשי">
+  <div class="mobile-menu__header">
+    <a href="{{ routes.root_url }}" class="site-header__logo-text">
+      {%- if settings.logo -%}
+        <img
+          src="{{ settings.logo | image_url: width: 200 }}"
+          alt="{{ shop.name }}"
+          width="160"
+          height="40"
+          loading="eager"
+        >
+      {%- else -%}
+        ELITE<span style="color:var(--color-accent)">HOOPER</span>™
+      {%- endif -%}
+    </a>
+    <button class="icon-btn js-mobile-menu-close" aria-label="{{ 'accessibility.close_menu' | t }}">
+      {%- render 'icon-close' -%}
+    </button>
+  </div>
+
+  <div class="mobile-menu__nav">
+    {%- for link in main_menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <div class="mobile-menu__item">
+          <button class="mobile-menu__link js-mobile-subnav-toggle" aria-expanded="false">
+            {{ link.title }}
+            <svg style="width:16px;height:16px;margin-inline-start:auto;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="mobile-menu__subnav" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+            {%- for sub in link.links -%}
+              <a href="{{ sub.url }}" class="mobile-menu__link" style="padding-inline-start:40px;font-size:0.9375rem;font-weight:500;">
+                {{ sub.title }}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- else -%}
+        <a href="{{ link.url }}" class="mobile-menu__link"{% if link.active %} aria-current="page"{% endif %}>
+          {{ link.title }}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div style="height:1px;background:rgba(255,255,255,0.06);margin:8px 0;"></div>
+
+    {%- if customer -%}
+      <a href="{{ routes.account_url }}" class="mobile-menu__link">החשבון שלי</a>
+      <a href="{{ routes.account_logout_url }}" class="mobile-menu__link">התנתק</a>
+    {%- else -%}
+      <a href="{{ routes.account_login_url }}" class="mobile-menu__link">התחבר</a>
+    {%- endif -%}
+  </div>
+</nav>
+
+{%- comment -%} ===== MAIN HEADER ===== {%- endcomment -%}
+<header class="site-header" id="site-header" role="banner">
+  <div class="container site-header__inner">
+
+    {%- comment -%} RIGHT: Primary Navigation {%- endcomment -%}
+    <nav class="site-header__nav" aria-label="{{ 'accessibility.open_menu' | t }}">
+      {%- for link in main_menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <div class="mega-menu-wrapper">
+            <a
+              href="{{ link.url }}"
+              class="nav-link{% if link.active %} is-active{% endif %}"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >{{ link.title }}</a>
+            {%- render 'mega-menu', link: link -%}
+          </div>
+        {%- else -%}
+          <a
+            href="{{ link.url }}"
+            class="nav-link{% if link.active %} is-active{% endif %}"
+            {% if link.active %}aria-current="page"{% endif %}
+          >{{ link.title }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    {%- comment -%} CENTER: Logo {%- endcomment -%}
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ 'header.logo_alt' | t }}">
+        {%- if settings.logo -%}
+          <img
+            class="site-header__logo-img"
+            src="{{ settings.logo | image_url: width: 320 }}"
+            alt="{{ shop.name }}"
+            width="{{ settings.logo_width }}"
+            loading="eager"
+          >
+        {%- else -%}
+          <span class="site-header__logo-text">
+            ELITE<span style="color:var(--color-accent)">HOOPER</span><sup>™</sup>
+          </span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- comment -%} LEFT: Action Icons {%- endcomment -%}
+    <div class="site-header__actions">
+
+      {%- comment -%} Search {%- endcomment -%}
+      <button
+        class="icon-btn js-search-open"
+        aria-label="{{ 'accessibility.open_search' | t }}"
+        aria-expanded="false"
+      >
+        {%- render 'icon-search' -%}
+      </button>
+
+      {%- comment -%} Account {%- endcomment -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="icon-btn"
+          aria-label="{{ 'accessibility.open_account' | t }}"
+        >
+          {%- render 'icon-user' -%}
+        </a>
+      {%- endif -%}
+
+      {%- comment -%} Cart {%- endcomment -%}
+      {%- if settings.cart_drawer_enabled -%}
+        <button
+          class="icon-btn js-cart-open"
+          aria-label="{{ 'accessibility.open_cart' | t }}"
+          aria-expanded="false"
+        >
+          {%- render 'icon-cart' -%}
+          <span
+            class="cart-badge js-cart-count"
+            {% if cart.item_count == 0 %}hidden{% endif %}
+          >{{ cart.item_count }}</span>
+        </button>
+      {%- else -%}
+        <a href="{{ routes.cart_url }}" class="icon-btn" aria-label="{{ 'accessibility.open_cart' | t }}">
+          {%- render 'icon-cart' -%}
+          <span class="cart-badge js-cart-count" {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+
+      {%- comment -%} Hamburger (mobile only) {%- endcomment -%}
+      <button
+        class="icon-btn mobile-menu-toggle js-mobile-menu-toggle"
+        aria-label="{{ 'accessibility.open_menu' | t }}"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "הדר",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "תפריט ראשי",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

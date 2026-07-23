@@ -1,0 +1,35 @@
+{%- comment -%}
+  icon-arrow.liquid
+  Usage: {% render 'icon-arrow', direction: 'right' %}
+  Directions: right (default), left, down, up
+{%- endcomment -%}
+
+{%- liquid
+  assign dir = direction | default: 'right'
+-%}
+
+{%- if dir == 'right' -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <line x1="5" y1="12" x2="19" y2="12"/>
+  <polyline points="12 5 19 12 12 19"/>
+</svg>
+{%- elsif dir == 'left' -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <line x1="19" y1="12" x2="5" y2="12"/>
+  <polyline points="12 19 5 12 12 5"/>
+</svg>
+{%- elsif dir == 'down' -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <line x1="12" y1="5" x2="12" y2="19"/>
+  <polyline points="19 12 12 19 5 12"/>
+</svg>
+{%- elsif dir == 'up' -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <line x1="12" y1="19" x2="12" y2="5"/>
+  <polyline points="5 12 12 5 19 12"/>
+</svg>
+{%- elsif dir == 'chevron-down' -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <polyline points="6 9 12 15 18 9"/>
+</svg>
+{%- endif -%}

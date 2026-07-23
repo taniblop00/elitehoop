@@ -1,0 +1,79 @@
+{%- comment -%}
+  related-products.liquid
+  Uses Shopify Product Recommendations API (async).
+  Falls back to collection products if recommendations not available.
+{%- endcomment -%}
+
+<section class="section" id="related-products-{{ section.id }}">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title reveal">{{ 'related_products.title' | t }}</h2>
+    </div>
+
+    <div
+      class="product-grid js-related-products"
+      data-product-id="{{ product.id }}"
+      data-limit="4"
+    >
+      {%- comment -%}
+        Initial render — Shopify Product Recommendations API will replace this via JS.
+        Fallback: show products from the same collection.
+      {%- endcomment -%}
+      {%- assign fallback_collection = product.collections.first -%}
+      {%- if fallback_collection -%}
+        {%- for related in fallback_collection.products limit: 4 -%}
+          {%- unless related.id == product.id -%}
+            {%- render 'product-card', product: related -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  {%- comment -%} Fetch Shopify Product Recommendations and replace grid {%- endcomment -%}
+  (function() {
+    var grid = document.querySelector('.js-related-products');
+    if (!grid) return;
+
+    var productId = grid.dataset.productId;
+    var limit     = grid.dataset.limit || 4;
+    var url       = '/recommendations/products?product_id=' + productId + '&limit=' + limit + '&section_id={{ section.id }}';
+
+    fetch(url)
+      .then(function(res) { return res.text(); })
+      .then(function(html) {
+        var parser  = new DOMParser();
+        var doc     = parser.parseFromString(html, 'text/html');
+        var newGrid = doc.querySelector('.js-related-products');
+        if (newGrid && newGrid.children.length > 0) {
+          grid.innerHTML = newGrid.innerHTML;
+          // Re-trigger scroll reveal
+          if (window.IntersectionObserver) {
+            var cards = grid.querySelectorAll('.product-card');
+            var obs = new IntersectionObserver(function(entries) {
+              entries.forEach(function(e) {
+                if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+              });
+            }, { threshold: 0.12 });
+            cards.forEach(function(c) { obs.observe(c); });
+          }
+        }
+      })
+      .catch(function() {});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "מוצרים קשורים",
+  "limit": 1,
+  "settings": [],
+  "presets": [
+    {
+      "name": "מוצרים קשורים"
+    }
+  ]
+}
+{% endschema %}

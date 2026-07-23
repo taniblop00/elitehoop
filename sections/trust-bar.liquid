@@ -1,0 +1,73 @@
+{%- comment -%}
+  trust-bar.liquid
+  4 trust points with SVG icons on a dark band.
+{%- endcomment -%}
+
+<div class="trust-bar" aria-label="נקודות אמון">
+  <div class="container">
+    <ul class="trust-bar__list" role="list">
+
+      {%- comment -%} Athletes {%- endcomment -%}
+      <li class="trust-bar__item">
+        <span class="trust-bar__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+            <path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </span>
+        <span class="trust-bar__text">
+          <span class="trust-bar__count">{{ settings.trust_athletes_count }}</span> ספורטאים בוחרים ב-EliteHooper
+        </span>
+      </li>
+
+      <span class="trust-bar__divider" aria-hidden="true"></span>
+
+      {%- comment -%} Free Shipping {%- endcomment -%}
+      <li class="trust-bar__item">
+        <span class="trust-bar__icon" aria-hidden="true">
+          {%- render 'icon-truck' -%}
+        </span>
+        <span class="trust-bar__text">{{ settings.trust_shipping_text }}</span>
+      </li>
+
+      <span class="trust-bar__divider" aria-hidden="true"></span>
+
+      {%- comment -%} Returns {%- endcomment -%}
+      <li class="trust-bar__item">
+        <span class="trust-bar__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+          </svg>
+        </span>
+        <span class="trust-bar__text">{{ settings.trust_returns_text }}</span>
+      </li>
+
+      <span class="trust-bar__divider" aria-hidden="true"></span>
+
+      {%- comment -%} Secure payment {%- endcomment -%}
+      <li class="trust-bar__item">
+        <span class="trust-bar__icon" aria-hidden="true">
+          {%- render 'icon-lock' -%}
+        </span>
+        <span class="trust-bar__text">{{ settings.trust_payment_text }}</span>
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "פס אמון",
+  "limit": 1,
+  "settings": [],
+  "presets": [
+    {
+      "name": "פס אמון"
+    }
+  ]
+}
+{% endschema %}

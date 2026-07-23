@@ -1,0 +1,71 @@
+{%- comment -%}
+  announcement-bar.liquid
+  Rotating text slider with 3 messages.
+  Controlled by initAnnouncementBar() in theme.js.
+{%- endcomment -%}
+
+<div
+  class="announcement-bar"
+  style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};"
+  role="complementary"
+  aria-label="הודעות"
+>
+  <div class="announcement-bar__slider" aria-live="polite">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign msg_key = 'text_' | append: i
+        assign msg = section.settings[msg_key]
+        if msg == blank
+          continue
+        endif
+      -%}
+      <div class="announcement-bar__slide" role="status">
+        <span>{{ msg }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "פס הודעה עליון",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "צבע רקע",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "צבע טקסט",
+      "default": "#F5F5F0"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "הודעה 1",
+      "default": "משלוח חינם בהזמנה מעל ₪200"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "הודעה 2",
+      "default": "קנה 3 פריטים וקבל גרביים אלית מתנה"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "הודעה 3",
+      "default": "מבצע קיץ — נגמר בעוד: 3 ימים"
+    }
+  ],
+  "presets": [
+    {
+      "name": "פס הודעה עליון"
+    }
+  ]
+}
+{% endschema %}

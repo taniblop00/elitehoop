@@ -1,0 +1,105 @@
+{%- comment -%}
+  product-card.liquid
+  Full product card with dual-image hover, quick buy, color swatches, price, badges.
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+{%- liquid
+  assign featured_image = product.featured_image
+  assign second_image = product.images[1]
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+  endif
+
+  assign color_option = nil
+  for option in product.options_with_values
+    assign option_name_lower = option.name | downcase
+    if option_name_lower == 'צבע' or option_name_lower == 'color' or option_name_lower == 'colour'
+      assign color_option = option
+    endif
+  endfor
+
+  assign first_variant = product.first_available_variant
+  assign variants_json = product.variants | json
+-%}
+
+<div
+  class="product-card"
+  data-product-title="{{ product.title | escape }}"
+  data-product-image="{{ featured_image | image_url: width: 600 }}"
+  data-product-url="{{ product.url }}"
+  data-variant-id="{{ first_variant.id }}"
+  data-variants="{{ variants_json | escape }}"
+>
+  {%- comment -%} Media {%- endcomment -%}
+  <div class="product-card__media">
+
+    {%- comment -%} Badges {%- endcomment -%}
+    <div class="product-card__badges">
+      {%- if product.available == false -%}
+        <span class="badge badge--sold-out">{{ 'product_card.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        <span class="badge badge--sale">-{{ save_pct }}%</span>
+      {%- elsif product.created_at > 'now' | date: '%s' | minus: 2592000 | date: '%Y-%m-%d' -%}
+        <span class="badge badge--new">{{ 'product_card.new_badge' | t }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Primary Image {%- endcomment -%}
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1">
+      {%- if featured_image -%}
+        <img
+          class="product-card__img product-card__img--primary"
+          src="{{ featured_image | image_url: width: 600 }}"
+          alt="{{ featured_image.alt | default: product.title | escape }}"
+          width="600"
+          height="800"
+          loading="lazy"
+        >
+      {%- else -%}
+        <div class="product-card__img product-card__img--primary" style="background-color:#1C1C1C;"></div>
+      {%- endif -%}
+
+      {%- comment -%} Secondary hover image {%- endcomment -%}
+      {%- if second_image -%}
+        <img
+          class="product-card__img product-card__img--secondary"
+          src="{{ second_image | image_url: width: 600 }}"
+          alt="{{ second_image.alt | default: product.title | escape }}"
+          width="600"
+          height="800"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} Quick Buy overlay {%- endcomment -%}
+    {%- if product.available -%}
+      <div class="product-card__quick-buy">
+        <button
+          class="product-card__quick-btn js-quick-buy-btn"
+          aria-label="{{ 'product_card.quick_buy' | t }}: {{ product.title | escape }}"
+        >
+          {{ 'product_card.quick_buy' | t }}
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Info {%- endcomment -%}
+  <div class="product-card__info">
+
+    {%- comment -%} Color swatches {%- endcomment -%}
+    {%- if color_option -%}
+      <div class="product-card__swatches">
+        {%- render 'color-swatch', option: color_option, product: product -%}
+      </div>
+    {%- endif -%}
+
+    <a href="{{ product.url }}" class="product-card__name">{{ product.title }}</a>
+
+    {%- render 'price', product: product -%}
+  </div>
+</div>

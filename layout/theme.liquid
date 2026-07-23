@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="no-js">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.logo -%}
+      <link rel="icon" type="image/png" href="{{ settings.logo | image_url: width: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}{% unless page_title == shop.name %} — {{ shop.name }}{% endunless %}
+    </title>
+
+    {{- content_for_header -}}
+
+    {%- comment -%} Google Fonts — Heebo + Assistant {%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    {%- comment -%} Design tokens as CSS custom properties {%- endcomment -%}
+    <style>
+      :root {
+        --color-bg: {{ settings.color_background }};
+        --color-fg: {{ settings.color_foreground }};
+        --color-accent: {{ settings.color_accent }};
+        --color-text-secondary: {{ settings.color_secondary_text }};
+        --color-border: {{ settings.color_border }};
+        --color-header-bg: {{ settings.color_header_bg }};
+        --color-header-text: {{ settings.color_header_text }};
+        --color-footer-bg: {{ settings.color_footer_bg }};
+        --color-footer-text: {{ settings.color_footer_text }};
+        --color-card-bg: #1A1A1A;
+        --color-surface: #111111;
+
+        --font-heading: 'Heebo', sans-serif;
+        --font-body: 'Assistant', sans-serif;
+        --font-size-base: {{ settings.font_body_size }}px;
+
+        --logo-width: {{ settings.logo_width }}px;
+
+        --header-height: 72px;
+        --announcement-height: 40px;
+
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 16px;
+
+        --transition-fast: 150ms ease-out;
+        --transition-base: 250ms ease-out;
+        --transition-slow: 400ms ease-out;
+
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.16);
+        --shadow-lg: 0 8px 32px rgba(0,0,0,0.24);
+
+        --container-max: 1440px;
+        --container-padding: clamp(16px, 4vw, 64px);
+        --grid-gap: clamp(12px, 2vw, 24px);
+
+        --z-drawer: 500;
+        --z-modal: 600;
+        --z-header: 400;
+        --z-popup: 700;
+        --z-overlay: 450;
+      }
+    </style>
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+
+    <a href="#main-content" class="skip-link">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {%- if settings.announcement_bar_enabled -%}
+      {%- render 'announcement-bar' -%}
+    {%- endif -%}
+
+    {%- if settings.urgency_banner_enabled -%}
+      {%- render 'urgency-banner' -%}
+    {%- endif -%}
+
+    {%- sections 'header-group' -%}
+    {%- section 'header' -%}
+
+    {%- render 'cart-drawer' -%}
+    {%- render 'quick-buy-drawer' -%}
+
+    <main id="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {%- section 'footer' -%}
+
+    {%- if settings.popup_enabled -%}
+      {%- section 'newsletter-popup' -%}
+    {%- endif -%}
+
+    {%- comment -%} Cart data for JS {%- endcomment -%}
+    <script>
+      window.EliteHooper = window.EliteHooper || {};
+      window.EliteHooper.cart = {{ cart | json }};
+      window.EliteHooper.settings = {
+        freeShippingThreshold: {{ settings.free_shipping_threshold | times: 100 }},
+        currencyCode: {{ cart.currency.iso_code | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        routes: {
+          cart_url: '{{ routes.cart_url }}',
+          cart_add_url: '{{ routes.cart_add_url }}',
+          cart_change_url: '{{ routes.cart_change_url }}',
+          cart_update_url: '{{ routes.cart_update_url }}',
+          root_url: '{{ routes.root_url }}'
+        }
+      };
+      window.EliteHooper.strings = {
+        added_to_cart: {{ 'product.add_to_cart' | t | json }},
+        free_shipping_reached: {{ 'cart.free_shipping_reached' | t | json }},
+        cart_item_remove: {{ 'cart.remove' | t | json }}
+      };
+    </script>
+
+    {{ 'theme.js' | asset_url | script_tag }}
+
+  </body>
+</html>

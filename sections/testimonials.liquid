@@ -1,0 +1,180 @@
+{%- comment -%}
+  testimonials.liquid
+  3-column card grid with optional carousel on mobile.
+  Reviews are editable via Theme Editor blocks.
+{%- endcomment -%}
+
+<section class="section testimonials" id="testimonials-{{ section.id }}">
+  <div class="container">
+
+    <div class="section__header" style="flex-direction:column;align-items:center;text-align:center;gap:8px;">
+      <p class="text-label reveal">{{ 'testimonials.section_title' | t }}</p>
+      <h2 class="section__title reveal reveal--delay-1">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="reveal reveal--delay-2" style="color:var(--color-text-secondary);font-size:1.0625rem;">
+          {{ section.settings.subtitle }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="testimonials__grid js-testimonials-carousel" role="list">
+      {%- for block in section.blocks -%}
+        <article class="testimonial-card" role="listitem" {{ block.shopify_attributes }}>
+
+          {%- comment -%} Stars {%- endcomment -%}
+          <div class="testimonial-card__stars" aria-label="{{ block.settings.rating }} מתוך 5 כוכבים">
+            {%- for i in (1..5) -%}
+              <span style="color: {%- if i <= block.settings.rating -%}#F59E0B{%- else -%}#E0E0DC{%- endif -%};">
+                {%- render 'icon-star' -%}
+              </span>
+            {%- endfor -%}
+          </div>
+
+          {%- comment -%} Quote {%- endcomment -%}
+          {%- if block.settings.quote != blank -%}
+            <blockquote class="testimonial-card__quote">"{{ block.settings.quote }}"</blockquote>
+          {%- endif -%}
+
+          {%- comment -%} Author {%- endcomment -%}
+          <div class="testimonial-card__author">
+            {%- if block.settings.avatar -%}
+              <img
+                class="testimonial-card__avatar"
+                src="{{ block.settings.avatar | image_url: width: 80 }}"
+                alt="{{ block.settings.name | escape }}"
+                width="40"
+                height="40"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="testimonial-card__avatar" style="background:var(--color-fg);display:flex;align-items:center;justify-content:center;">
+                <span style="color:var(--color-bg);font-family:var(--font-heading);font-size:1rem;font-weight:700;">
+                  {{ block.settings.name | slice: 0, 1 | upcase }}
+                </span>
+              </div>
+            {%- endif -%}
+            <div>
+              <p class="testimonial-card__name">{{ block.settings.name }}</p>
+              <p class="testimonial-card__verified">
+                {%- render 'icon-check' -%}
+                {{ 'testimonials.verified' | t }}
+              </p>
+            </div>
+          </div>
+
+        </article>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "המלצות לקוחות",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "כותרת",
+      "default": "מה אומרים עלינו"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "תת-כותרת",
+      "default": "ספורטאים אמיתיים. תוצאות אמיתיות."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "ביקורת",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "שם הלקוח",
+          "default": "יואב כהן"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "דירוג (כוכבים)",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "ציטוט",
+          "default": "הקומפרשן הכי טוב שלבשתי. תומך מושלם בזמן משחק ושומר חום בחורף. אני לא חוזר לשום דבר אחר."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "תמונת פרופיל (אופציונלי)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "המלצות לקוחות",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "name": "יואב כהן",
+            "rating": 5,
+            "quote": "הקומפרשן הכי טוב שלבשתי. תומך מושלם בזמן משחק ושומר חום בחורף. אני לא חוזר לשום דבר אחר."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "מאיה לוי",
+            "rating": 5,
+            "quote": "קיבלתי את הנעליים תוך 3 ימים. האיכות מדהימה, הגריפ על הפרקט מושלם. מומלץ בחום לכל שחקן רציני."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "אורי ברק",
+            "rating": 5,
+            "quote": "כבר הזמנה שלישית מEliteHooper. השילוב של עיצוב ואיכות לא מצאתי בשום מקום אחר בישראל."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "ניר שמעון",
+            "rating": 5,
+            "quote": "השירות מעולה, המוצרים אפילו יותר טובים ממה שציפיתי. הGripper Shorts שלו שינה לי את כל חוויית האימון."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "עמית גל",
+            "rating": 5,
+            "quote": "תיק הגב האלית — מקום לכל דבר, עמיד למים, ממש מרשים. כולם שואלים אותי מאיפה זה."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "שירה אדרי",
+            "rating": 4,
+            "quote": "הגרביים כבר עמדו בעשרות כביסות ועדיין כמו חדשות. האמת, לא האמנתי שגרביים יכולים לעשות הבדל — טעיתי."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

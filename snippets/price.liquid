@@ -1,0 +1,31 @@
+{%- comment -%}
+  price.liquid
+  Renders product price with sale support.
+  Usage: {% render 'price', product: product %}
+         {% render 'price', product: product, variant: variant %}
+{%- endcomment -%}
+
+{%- liquid
+  assign target = variant | default: product
+  assign compare_price = target.compare_at_price
+  assign current_price = target.price
+  assign on_sale = false
+  if compare_price > current_price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="product-card__price">
+  {%- if on_sale -%}
+    <span class="price price--sale">{{ current_price | money }}</span>
+    <span class="price price--compare">{{ compare_price | money }}</span>
+    {%- assign save_pct = compare_price | minus: current_price | times: 100 | divided_by: compare_price -%}
+    <span class="badge badge--sale">-{{ save_pct }}%</span>
+  {%- else -%}
+    {%- if product.price_varies -%}
+      <span class="price">{{ 'general.from' | t: price: current_price | money }}</span>
+    {%- else -%}
+      <span class="price">{{ current_price | money }}</span>
+    {%- endif -%}
+  {%- endif -%}
+</div>

@@ -1,0 +1,91 @@
+{%- comment -%}
+  newsletter-popup.liquid
+  Shows once per session after X seconds delay.
+  Left column: image. Right column: form.
+  Cookie set by JS (sessionStorage).
+{%- endcomment -%}
+
+<div
+  class="newsletter-popup-overlay"
+  id="newsletter-popup-overlay"
+  data-delay="{{ settings.popup_delay }}"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ settings.popup_headline }}"
+>
+  <div class="newsletter-popup">
+
+    {%- comment -%} Image column {%- endcomment -%}
+    <div class="newsletter-popup__media">
+      {%- if settings.popup_image -%}
+        <img
+          src="{{ settings.popup_image | image_url: width: 600 }}"
+          alt="{{ settings.popup_headline | escape }}"
+          loading="lazy"
+          width="340"
+          height="460"
+        >
+      {%- else -%}
+        {%- comment -%}
+          TODO: Add a strong brand image for the popup.
+          e.g. Unsplash: "basketball player portrait dark studio"
+        {%- endcomment -%}
+        <div style="width:100%;height:100%;min-height:300px;background:linear-gradient(160deg,#0A0A0A,#1A1A1A);"></div>
+      {%- endif -%}
+      <div class="newsletter-popup__media-overlay">
+        <span class="newsletter-popup__media-badge">{{ settings.popup_headline }}</span>
+      </div>
+    </div>
+
+    {%- comment -%} Content column {%- endcomment -%}
+    <div class="newsletter-popup__content">
+
+      <button
+        class="newsletter-popup__close"
+        aria-label="{{ 'general.close' | t }}"
+      >{%- render 'icon-close' -%}</button>
+
+      <h2 class="newsletter-popup__headline">{{ settings.popup_headline }}</h2>
+      <p class="newsletter-popup__subtext">{{ settings.popup_subtext }}</p>
+
+      {%- comment -%} Shopify Customer / Newsletter form {%- endcomment -%}
+      {%- form 'customer', id: 'popup-newsletter-form', class: 'js-popup-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,popup">
+        <div style="display:flex;gap:8px;margin-block-end:10px;">
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ 'popup.email_placeholder' | t }}"
+            required
+            autocomplete="email"
+            style="flex:1;padding:12px 16px;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);font-size:0.9375rem;outline:none;font-family:inherit;"
+          >
+          <button type="submit" class="btn btn--primary">{{ 'popup.submit' | t }}</button>
+        </div>
+        <p class="newsletter-form__privacy">{{ 'newsletter.privacy_note' | t }}</p>
+      {%- endform -%}
+
+      <div class="js-popup-success" hidden style="text-align:center;padding:16px 0;">
+        <p style="font-family:var(--font-heading);font-size:1.125rem;font-weight:700;color:var(--color-fg);">
+          {{ 'popup.success' | t }}
+        </p>
+      </div>
+
+      <button class="newsletter-popup__skip">{{ 'popup.skip' | t }}</button>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "פופאפ ניוזלטר",
+  "limit": 1,
+  "settings": [],
+  "presets": [
+    {
+      "name": "פופאפ ניוזלטר"
+    }
+  ]
+}
+{% endschema %}

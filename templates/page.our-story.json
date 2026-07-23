@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "story-hero": {
+      "type": "hero",
+      "settings": {
+        "headline": "נבנה לשחקנים, לא לצפיינים",
+        "subheadline": "הסיפור של EliteHooper — מהמגרש לאתר הפרימיום",
+        "overlay_opacity": 60,
+        "show_scroll_hint": false
+      }
+    },
+    "story-content": {
+      "type": "story-banner",
+      "settings": {
+        "label": "הסיפור שלנו",
+        "headline": "מתוך האהבה למשחק",
+        "body": "EliteHooper נוסדה על ידי שחקני כדורסל שחיפשו ציוד שיתאים לרמה שלהם. לאחר שנים של חיפוש, החלטנו לייצר בעצמנו — ציוד שמשלב טכנולוגיה, עיצוב ועמידות. היום אנחנו גאים לשרת את הקהילה.",
+        "cta_text": "קנה עכשיו",
+        "cta_url": "/collections/all"
+      }
+    },
+    "story-testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "title": "הקהילה שלנו",
+        "subtitle": ""
+      }
+    }
+  },
+  "order": ["story-hero", "story-content", "story-testimonials"]
+}

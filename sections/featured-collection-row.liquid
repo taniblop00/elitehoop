@@ -1,0 +1,103 @@
+{%- comment -%}
+  featured-collection-row.liquid
+  Reusable product row/slider for a collection.
+  Desktop: 4-up grid. Mobile: horizontal scroll slider.
+  Scroll-reveal staggered animation on cards.
+{%- endcomment -%}
+
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign products_limit = section.settings.products_to_show | default: 8
+  assign section_title = section.settings.title
+  assign show_view_all = section.settings.show_view_all
+-%}
+
+{%- if collection != blank and collection.products.size > 0 -%}
+<section class="section collection-row" id="collection-{{ section.id }}">
+  <div class="container">
+
+    {%- comment -%} Section Header {%- endcomment -%}
+    <div class="section__header">
+      <h2 class="section__title reveal">
+        {{ section_title | default: collection.title }}
+      </h2>
+      {%- if show_view_all -%}
+        <a href="{{ collection.url }}" class="section__link reveal reveal--delay-1">
+          {{ 'navigation.view_all' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Slider wrapper {%- endcomment -%}
+    <div class="collection-row__slider-wrapper">
+
+      {%- comment -%} Nav buttons {%- endcomment -%}
+      <button
+        class="collection-row__nav collection-row__nav--prev"
+        aria-label="{{ 'accessibility.prev_slide' | t }}"
+      >
+        {%- render 'icon-arrow', direction: 'right' -%}
+      </button>
+
+      <div class="product-slider js-product-slider" role="list">
+        {%- for product in collection.products limit: products_limit -%}
+          <div role="listitem">
+            {%- render 'product-card', product: product -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <button
+        class="collection-row__nav collection-row__nav--next"
+        aria-label="{{ 'accessibility.next_slide' | t }}"
+      >
+        {%- render 'icon-arrow', direction: 'left' -%}
+      </button>
+
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "שורת מוצרים",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "כותרת הסקשן",
+      "default": "מוצרים מובחרים"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "קולקציה להצגה"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "מספר מוצרים",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "הצג קישור 'צפה בכל הקולקציה'",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "שורת מוצרים",
+      "settings": {
+        "title": "קומפרשן עליון"
+      }
+    }
+  ]
+}
+{% endschema %}

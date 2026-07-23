@@ -1,0 +1,26 @@
+{
+  "general": {
+    "skip_to_content": {
+      "label": "דלג לתוכן",
+      "group": "נגישות"
+    },
+    "close": {
+      "label": "סגור",
+      "group": "כללי"
+    }
+  },
+  "hero": {
+    "headline": {
+      "label": "כותרת ה-Hero",
+      "group": "Hero"
+    },
+    "subheadline": {
+      "label": "תת-כותרת ה-Hero",
+      "group": "Hero"
+    },
+    "cta_primary": {
+      "label": "כפתור CTA ראשי",
+      "group": "Hero"
+    }
+  }
+}

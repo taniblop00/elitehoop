@@ -1,0 +1,319 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "EliteHooper",
+    "theme_version": "1.0.0",
+    "theme_author": "EliteHooper",
+    "theme_documentation_url": "https://elitehooper.co.il",
+    "theme_support_url": "https://elitehooper.co.il/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "צבעים ראשיים"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "צבע רקע ראשי",
+        "default": "#F5F5F0"
+      },
+      {
+        "type": "color",
+        "id": "color_foreground",
+        "label": "צבע טקסט ראשי",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "צבע אקסנט (CTA, מבצעים)",
+        "default": "#E8332A"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary_text",
+        "label": "צבע טקסט משני",
+        "default": "#6B6B6B"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "צבע גבולות",
+        "default": "#E0E0DC"
+      },
+      {
+        "type": "header",
+        "content": "הדר ופוטר"
+      },
+      {
+        "type": "color",
+        "id": "color_header_bg",
+        "label": "רקע הדר (לאחר גלילה)",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "color_header_text",
+        "label": "טקסט הדר",
+        "default": "#F5F5F0"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_bg",
+        "label": "רקע פוטר",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_text",
+        "label": "טקסט פוטר",
+        "default": "#F5F5F0"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "פונט כותרות",
+        "default": "heebo_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "פונט גוף",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_body_size",
+        "label": "גודל פונט גוף (px)",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "default": 16
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "לוגו האתר"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_dark",
+        "label": "לוגו כהה (על רקע בהיר)"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "רוחב לוגו (px)",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "default": 160
+      }
+    ]
+  },
+  {
+    "name": "Announcement Bar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "announcement_bar_enabled",
+        "label": "הצג פס הודעה עליון",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "announcement_bar_bg",
+        "label": "רקע פס הודעה",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "announcement_bar_text_color",
+        "label": "צבע טקסט פס הודעה",
+        "default": "#F5F5F0"
+      },
+      {
+        "type": "text",
+        "id": "announcement_bar_text_1",
+        "label": "הודעה 1",
+        "default": "משלוח חינם בהזמנה מעל ₪200"
+      },
+      {
+        "type": "text",
+        "id": "announcement_bar_text_2",
+        "label": "הודעה 2",
+        "default": "קנה 3 פריטים וקבל גרביים אלית מתנה"
+      },
+      {
+        "type": "text",
+        "id": "announcement_bar_text_3",
+        "label": "הודעה 3 (טקסט לפני הטיימר)",
+        "default": "מבצע קיץ — נגמר בעוד:"
+      }
+    ]
+  },
+  {
+    "name": "Urgency Banner",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "urgency_banner_enabled",
+        "label": "הצג פס טיימר דחיפות",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "urgency_end_date",
+        "label": "תאריך ושעת סיום המבצע (ISO 8601)",
+        "info": "לדוגמה: 2026-08-31T23:59:59+03:00",
+        "default": "2026-08-31T23:59:59+03:00"
+      },
+      {
+        "type": "text",
+        "id": "urgency_label",
+        "label": "טקסט לפני הטיימר",
+        "default": "המבצע מסתיים בעוד:"
+      },
+      {
+        "type": "color",
+        "id": "urgency_bg",
+        "label": "רקע פס דחיפות",
+        "default": "#E8332A"
+      },
+      {
+        "type": "color",
+        "id": "urgency_text_color",
+        "label": "צבע טקסט פס דחיפות",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Trust Bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "trust_athletes_count",
+        "label": "מספר ספורטאים",
+        "default": "+30,000"
+      },
+      {
+        "type": "text",
+        "id": "trust_shipping_text",
+        "label": "טקסט משלוח",
+        "default": "משלוח חינם לכל העולם"
+      },
+      {
+        "type": "text",
+        "id": "trust_returns_text",
+        "label": "טקסט החזרות",
+        "default": "30 יום להחזרה"
+      },
+      {
+        "type": "text",
+        "id": "trust_payment_text",
+        "label": "טקסט תשלום",
+        "default": "תשלום מאובטח ב-SSL"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "לינק Instagram",
+        "default": "https://instagram.com/elitehooper"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "לינק TikTok",
+        "default": "https://tiktok.com/@elitehooper"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "לינק Facebook",
+        "default": "https://facebook.com/elitehooper"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "לינק YouTube",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "סף משלוח חינם (₪)",
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "default": 200
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_drawer_enabled",
+        "label": "פתיחת עגלה כ-Drawer (ללא מעבר עמוד)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Newsletter Popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "popup_enabled",
+        "label": "הפעל פופאפ ניוזלטר",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "popup_delay",
+        "label": "עיכוב פופאפ (שניות)",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "text",
+        "id": "popup_headline",
+        "label": "כותרת פופאפ",
+        "default": "קבל 10% הנחה"
+      },
+      {
+        "type": "textarea",
+        "id": "popup_subtext",
+        "label": "תת-כותרת פופאפ",
+        "default": "הירשם לניוזלטר וקבל קוד הנחה מיידי + גישה ראשונה למבצעים בלעדיים."
+      },
+      {
+        "type": "image_picker",
+        "id": "popup_image",
+        "label": "תמונת פופאפ"
+      }
+    ]
+  }
+]

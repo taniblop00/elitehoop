@@ -1,0 +1,47 @@
+{%- comment -%}
+  size-guide-modal.liquid
+  Modal with full size chart table. Triggered by .js-size-guide-open buttons.
+{%- endcomment -%}
+
+<div
+  class="size-guide-modal"
+  id="size-guide-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'size_guide.title' | t }}"
+>
+  <div class="size-guide-modal__backdrop" aria-hidden="true"></div>
+  <div class="size-guide-modal__panel">
+    <div class="size-guide-modal__header">
+      <h2 class="size-guide-modal__title">{{ 'size_guide.title' | t }}</h2>
+      <button class="icon-btn js-size-guide-close" aria-label="{{ 'size_guide.close' | t }}">
+        {%- render 'icon-close' -%}
+      </button>
+    </div>
+
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>{{ 'size_guide.size' | t }}</th>
+          <th>{{ 'size_guide.height' | t }}</th>
+          <th>{{ 'size_guide.weight' | t }}</th>
+          <th>{{ 'size_guide.chest' | t }}</th>
+          <th>{{ 'size_guide.waist' | t }}</th>
+          <th>{{ 'size_guide.hips' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>XS</td><td>155–163</td><td>50–60</td><td>80–87</td><td>65–72</td><td>85–92</td></tr>
+        <tr><td>S</td><td>163–170</td><td>60–70</td><td>87–94</td><td>72–79</td><td>92–99</td></tr>
+        <tr><td>M</td><td>170–177</td><td>70–80</td><td>94–101</td><td>79–86</td><td>99–106</td></tr>
+        <tr><td>L</td><td>177–184</td><td>80–92</td><td>101–108</td><td>86–93</td><td>106–113</td></tr>
+        <tr><td>XL</td><td>184–191</td><td>92–105</td><td>108–117</td><td>93–102</td><td>113–122</td></tr>
+        <tr><td>XXL</td><td>191–198</td><td>105–120</td><td>117–127</td><td>102–112</td><td>122–132</td></tr>
+      </tbody>
+    </table>
+
+    <div class="size-guide-modal__tip">
+      {{ 'size_guide.tip' | t }}
+    </div>
+  </div>
+</div>

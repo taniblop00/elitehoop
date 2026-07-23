@@ -1,0 +1,258 @@
+{
+  "general": {
+    "skip_to_content": "דלג לתוכן",
+    "close": "סגור",
+    "loading": "טוען...",
+    "search": "חיפוש",
+    "cart": "עגלת קניות",
+    "account": "חשבון",
+    "menu": "תפריט",
+    "home": "דף הבית"
+  },
+
+  "announcement_bar": {
+    "message_1": "משלוח חינם בהזמנה מעל ₪200",
+    "message_2": "קנה 3 פריטים וקבל גרביים אלית מתנה",
+    "message_3": "מבצע קיץ — נגמר בעוד:"
+  },
+
+  "header": {
+    "logo_alt": "EliteHooper — ציוד כדורסל פרימיום",
+    "search_placeholder": "חפש מוצרים...",
+    "cart_count": {
+      "one": "{{ count }} פריט בעגלה",
+      "other": "{{ count }} פריטים בעגלה"
+    }
+  },
+
+  "navigation": {
+    "new_arrivals": "חדש",
+    "compression": "קומפרשן",
+    "compression_tops": "עליון",
+    "compression_bottoms": "תחתון",
+    "compression_sets": "סטים",
+    "shoes": "נעלי כדורסל",
+    "shoes_all": "כל הנעליים",
+    "shoes_low": "Low Top",
+    "shoes_high": "High Top",
+    "bags": "תיקים ואביזרים",
+    "bags_backpacks": "תיקי גב",
+    "bags_accessories": "אביזרי אימון",
+    "bags_socks": "גרביים",
+    "sale": "מבצע",
+    "our_story": "הסיפור שלנו",
+    "contact": "צור קשר",
+    "view_all": "צפה בכל הקולקציה",
+    "view_all_short": "הכל"
+  },
+
+  "hero": {
+    "headline": "השדרוג הבא של המשחק שלך",
+    "subheadline": "ציוד קומפרשן ונעליים שנבחרו על ידי ספורטאים ברמה עולמית",
+    "cta_primary": "לרכישה",
+    "cta_secondary": "גלה את הקולקציה",
+    "scroll_hint": "גלול למטה"
+  },
+
+  "trust_bar": {
+    "athletes": {
+      "label": "ספורטאים בוחרים ב-EliteHooper",
+      "icon_alt": "אתלטים"
+    },
+    "shipping": {
+      "label": "משלוח חינם לכל העולם",
+      "icon_alt": "משלוח חינם"
+    },
+    "returns": {
+      "label": "30 יום להחזרה",
+      "icon_alt": "מדיניות החזרות"
+    },
+    "payment": {
+      "label": "תשלום מאובטח ב-SSL",
+      "icon_alt": "תשלום מאובטח"
+    }
+  },
+
+  "urgency": {
+    "label": "המבצע מסתיים בעוד:",
+    "hours": "שעות",
+    "minutes": "דקות",
+    "seconds": "שניות",
+    "days": "ימים",
+    "expired": "המבצע הסתיים"
+  },
+
+  "collection_rows": {
+    "top_compression": "קומפרשן עליון",
+    "bottom_compression": "קומפרשן תחתון",
+    "shoes": "הנעלה מקצועית",
+    "accessories": "אביזרים אלית",
+    "new_arrivals": "חדש בחנות"
+  },
+
+  "product_card": {
+    "quick_buy": "קנייה מהירה",
+    "add_to_cart": "הוסף לעגלה",
+    "sold_out": "אזל מהמלאי",
+    "sale_badge": "מבצע",
+    "new_badge": "חדש",
+    "select_size": "בחר מידה",
+    "select_color": "בחר צבע"
+  },
+
+  "product": {
+    "add_to_cart": "הוסף לעגלה",
+    "buy_now": "קנה עכשיו",
+    "sold_out": "אזל מהמלאי",
+    "unavailable": "לא זמין",
+    "select_size": "בחר מידה",
+    "select_color": "בחר צבע",
+    "size_guide": "מדריך מידות",
+    "quantity": "כמות",
+    "reviews_count": {
+      "one": "ביקורת אחת",
+      "other": "{{ count }} ביקורות"
+    },
+    "description_tab": "תיאור",
+    "size_chart_tab": "טבלת מידות",
+    "care_tab": "הוראות טיפוח",
+    "shipping_tab": "משלוח והחזרות",
+    "trust_shipping": "משלוח חינם",
+    "trust_returns": "30 יום החזרה",
+    "trust_secure": "תשלום מאובטח",
+    "share": "שתף",
+    "compare_at_price_label": "מחיר רגיל"
+  },
+
+  "size_guide": {
+    "title": "מדריך מידות",
+    "close": "סגור",
+    "size": "מידה",
+    "chest": "חזה (ס\"מ)",
+    "waist": "מותן (ס\"מ)",
+    "hips": "ירכיים (ס\"מ)",
+    "height": "גובה (ס\"מ)",
+    "weight": "משקל (ק\"ג)",
+    "tip": "טיפ: אם אתה בין מידות, מומלץ לבחור את המידה הגדולה יותר לנוחות מקסימלית."
+  },
+
+  "cart": {
+    "title": "עגלת הקניות",
+    "empty": "העגלה שלך ריקה",
+    "empty_cta": "המשך בקניות",
+    "items": {
+      "one": "{{ count }} פריט",
+      "other": "{{ count }} פריטים"
+    },
+    "subtotal": "סיכום ביניים",
+    "checkout": "לתשלום",
+    "continue_shopping": "המשך בקניות",
+    "remove": "הסר",
+    "increase": "הגדל כמות",
+    "decrease": "הפחת כמות",
+    "free_shipping_progress": "עוד ₪{{ amount }} למשלוח חינם",
+    "free_shipping_reached": "מגיע לך משלוח חינם!",
+    "note_placeholder": "הוסף הערה להזמנה...",
+    "shipping_note": "מחירי משלוח ומסים מחושבים בקופה",
+    "size_label": "מידה:",
+    "color_label": "צבע:"
+  },
+
+  "quick_buy": {
+    "title": "הוספה מהירה לעגלה",
+    "select_size": "בחר מידה",
+    "add_to_cart": "הוסף לעגלה",
+    "view_product": "לדף המוצר המלא",
+    "close": "סגור"
+  },
+
+  "testimonials": {
+    "section_title": "מה אומרים עלינו",
+    "section_subtitle": "ספורטאים אמיתיים. תוצאות אמיתיות.",
+    "verified": "רכישה מאומתת"
+  },
+
+  "instagram": {
+    "section_title": "EliteHooper בשטח",
+    "follow_cta": "עקוב @elitehooper",
+    "alt": "פוסט אינסטגרם של EliteHooper"
+  },
+
+  "story_banner": {
+    "label": "הסיפור שלנו",
+    "headline": "נבנה לשחקנים, לא לצפיינים",
+    "body": "EliteHooper נוסדה על ידי שחקני כדורסל שלא מצאו בשוק ציוד שמצדיק את הרמה שלהם. אנחנו מייצרים ובוחרים רק ציוד שעומד בתנאי המשחק הכי קשים — מהרחוב ועד האולם.",
+    "cta": "קרא את הסיפור שלנו"
+  },
+
+  "newsletter": {
+    "section_title": "הצטרף לקהילה",
+    "section_subtitle": "קבל 10% הנחה על הזמנתך הראשונה + גישה ראשונה למבצעים בלעדיים.",
+    "email_placeholder": "כתובת האימייל שלך",
+    "submit": "הצטרף",
+    "success": "תודה! קוד ההנחה שלך נשלח לאימייל.",
+    "error": "אופס, משהו השתבש. נסה שוב.",
+    "privacy_note": "ללא ספאם. בטל מנוי בכל עת."
+  },
+
+  "popup": {
+    "headline": "קבל 10% הנחה",
+    "subtext": "הירשם לניוזלטר וקבל קוד הנחה מיידי + גישה ראשונה למבצעים בלעדיים.",
+    "email_placeholder": "כתובת האימייל שלך",
+    "submit": "אני רוצה את ההנחה",
+    "skip": "לא, תודה",
+    "success": "ברוך הבא! הקוד שלך: ELITE10",
+    "close": "סגור"
+  },
+
+  "footer": {
+    "brand_tagline": "ציוד כדורסל שנבנה לגדולים.",
+    "quick_links_title": "ניווט מהיר",
+    "customer_service_title": "שירות לקוחות",
+    "newsletter_title": "הצטרף לקהילה",
+    "payment_methods_label": "אמצעי תשלום",
+    "copyright": "© {{ year }} EliteHooper. כל הזכויות שמורות.",
+    "privacy": "מדיניות פרטיות",
+    "terms": "תנאי שימוש",
+    "return_policy": "מדיניות החזרות",
+    "shipping_policy": "מדיניות משלוחים",
+    "contact": "צור קשר",
+    "order_tracking": "מעקב הזמנה",
+    "faq": "שאלות נפוצות",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_facebook": "Facebook"
+  },
+
+  "related_products": {
+    "title": "יחד עם זה קונים גם"
+  },
+
+  "page_titles": {
+    "home": "EliteHooper — ציוד כדורסל פרימיום",
+    "cart": "עגלת הקניות",
+    "search": "תוצאות חיפוש",
+    "404": "הדף לא נמצא",
+    "our_story": "הסיפור שלנו — EliteHooper",
+    "contact": "צור קשר — EliteHooper"
+  },
+
+  "404": {
+    "title": "הדף לא נמצא",
+    "subtitle": "אולי הדף הועבר, נמחק, או שהלינק שגוי.",
+    "cta": "חזרה לדף הבית"
+  },
+
+  "accessibility": {
+    "skip_to_content": "דלג לתוכן הראשי",
+    "open_cart": "פתח עגלת קניות",
+    "open_search": "פתח חיפוש",
+    "open_account": "פתח חשבון",
+    "open_menu": "פתח תפריט",
+    "close_menu": "סגור תפריט",
+    "prev_slide": "שקופית קודמת",
+    "next_slide": "שקופית הבאה",
+    "image_zoom": "הגדל תמונה",
+    "product_image": "תמונת מוצר"
+  }
+}

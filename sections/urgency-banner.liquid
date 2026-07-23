@@ -1,0 +1,107 @@
+{%- comment -%}
+  urgency-banner.liquid
+  Real JS countdown timer with animated digit boxes.
+{%- endcomment -%}
+
+{%- liquid
+  assign end_date = section.settings.end_date
+  assign banner_label = section.settings.banner_label
+  assign bg = section.settings.bg_color
+  assign txt = section.settings.text_color
+-%}
+
+<div
+  class="urgency-banner"
+  style="background-color: {{ bg }}; color: {{ txt }};"
+>
+  <div class="urgency-banner__inner container">
+    <span class="urgency-banner__label">{{ banner_label }}</span>
+
+    <div
+      class="urgency-banner__timer js-countdown"
+      data-end="{{ end_date }}"
+      aria-label="טיימר ספירה לאחור"
+    >
+      {%- comment -%} Days {%- endcomment -%}
+      <div class="urgency-banner__unit">
+        <div class="urgency-banner__digits" data-unit="days">
+          <span class="urgency-banner__digit">0</span>
+          <span class="urgency-banner__digit">0</span>
+        </div>
+        <span class="urgency-banner__unit-label">ימים</span>
+      </div>
+
+      <span class="urgency-banner__separator">:</span>
+
+      {%- comment -%} Hours {%- endcomment -%}
+      <div class="urgency-banner__unit">
+        <div class="urgency-banner__digits" data-unit="hours">
+          <span class="urgency-banner__digit">0</span>
+          <span class="urgency-banner__digit">0</span>
+        </div>
+        <span class="urgency-banner__unit-label">שעות</span>
+      </div>
+
+      <span class="urgency-banner__separator">:</span>
+
+      {%- comment -%} Minutes {%- endcomment -%}
+      <div class="urgency-banner__unit">
+        <div class="urgency-banner__digits" data-unit="minutes">
+          <span class="urgency-banner__digit">0</span>
+          <span class="urgency-banner__digit">0</span>
+        </div>
+        <span class="urgency-banner__unit-label">דקות</span>
+      </div>
+
+      <span class="urgency-banner__separator">:</span>
+
+      {%- comment -%} Seconds {%- endcomment -%}
+      <div class="urgency-banner__unit">
+        <div class="urgency-banner__digits" data-unit="seconds">
+          <span class="urgency-banner__digit">0</span>
+          <span class="urgency-banner__digit">0</span>
+        </div>
+        <span class="urgency-banner__unit-label">שניות</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "פס טיימר דחיפות",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "צבע רקע",
+      "default": "#E8332A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "צבע טקסט",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "banner_label",
+      "label": "טקסט לפני הטיימר",
+      "default": "המבצע מסתיים בעוד:"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "תאריך סיום (ISO 8601)",
+      "info": "לדוגמה: 2026-08-31T23:59:59+03:00",
+      "default": "2026-08-31T23:59:59+03:00"
+    }
+  ],
+  "presets": [
+    {
+      "name": "פס טיימר דחיפות"
+    }
+  ]
+}
+{% endschema %}

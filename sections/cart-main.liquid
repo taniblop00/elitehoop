@@ -1,0 +1,67 @@
+{%- comment -%}
+  cart-main.liquid — Full cart page (fallback when cart drawer is disabled)
+{%- endcomment -%}
+
+{%- if cart.item_count == 0 -%}
+  <section class="section">
+    <div class="container container--narrow" style="text-align:center;padding-block:80px;">
+      <svg style="width:64px;height:64px;color:var(--color-text-secondary);margin-inline:auto;margin-block-end:24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <h1 style="font-size:1.75rem;margin-block-end:12px;">{{ 'cart.empty' | t }}</h1>
+      <p style="color:var(--color-text-secondary);margin-block-end:32px;">הוסף מוצרים כדי להתחיל</p>
+      <a href="{{ routes.root_url }}" class="btn btn--primary btn--lg">{{ 'cart.empty_cta' | t }}</a>
+    </div>
+  </section>
+{%- else -%}
+  <section class="section">
+    <div class="container">
+      <h1 style="font-size:clamp(1.75rem,3vw,2.5rem);margin-block-end:40px;">{{ 'cart.title' | t }}</h1>
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start;">
+        <div>
+          {%- for item in cart.items -%}
+            <div style="display:grid;grid-template-columns:100px 1fr;gap:20px;padding-block:24px;border-block-end:1px solid var(--color-border);">
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.product.title | escape }}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-sm);" loading="lazy">
+              <div>
+                <a href="{{ item.url }}" style="font-family:var(--font-heading);font-size:1.0625rem;font-weight:700;">{{ item.product.title }}</a>
+                {%- if item.variant.title != 'Default Title' -%}
+                  <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-block-start:4px;">{{ item.variant.title }}</p>
+                {%- endif -%}
+                <p style="font-family:var(--font-heading);font-size:1.125rem;font-weight:700;margin-block-start:12px;">{{ item.line_price | money }}</p>
+                <div style="display:flex;align-items:center;gap:16px;margin-block-start:16px;">
+                  <div class="qty-control">
+                    <button class="qty-btn js-qty-btn" data-line="{{ forloop.index }}" data-delta="-1">−</button>
+                    <span class="qty-value">{{ item.quantity }}</span>
+                    <button class="qty-btn js-qty-btn" data-line="{{ forloop.index }}" data-delta="1">+</button>
+                  </div>
+                  <button class="cart-item__remove js-cart-remove" data-line="{{ forloop.index }}">הסר</button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div style="position:sticky;inset-block-start:calc(var(--header-height)+20px);background:#FAFAF8;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:28px;">
+          <h2 style="font-size:1.125rem;margin-block-end:20px;">סיכום הזמנה</h2>
+          <div style="display:flex;justify-content:space-between;margin-block-end:8px;">
+            <span style="color:var(--color-text-secondary);">{{ 'cart.subtotal' | t }}</span>
+            <span style="font-family:var(--font-heading);font-weight:700;">{{ cart.total_price | money }}</span>
+          </div>
+          <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-block-end:20px;">{{ 'cart.shipping_note' | t }}</p>
+          <a href="{{ routes.checkout_url }}" class="btn btn--primary btn--full btn--lg">{{ 'cart.checkout' | t }}</a>
+          <a href="{{ routes.root_url }}" class="btn btn--secondary btn--full" style="margin-block-start:10px;">{{ 'cart.continue_shopping' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "עגלת קניות",
+  "limit": 1,
+  "settings": [],
+  "presets": [{ "name": "עגלת קניות" }]
+}
+{% endschema %}

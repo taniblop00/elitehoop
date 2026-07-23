@@ -1,0 +1,199 @@
+{%- comment -%}
+  hero.liquid
+  Full-bleed hero — supports image or video background.
+  Text fades in with staggered animation (CSS keyframes).
+  Scroll hint arrow at the bottom.
+{%- endcomment -%}
+
+{%- liquid
+  assign hero_image = section.settings.image
+  assign hero_video = section.settings.video_url
+  assign headline = section.settings.headline
+  assign subheadline = section.settings.subheadline
+  assign cta_text = section.settings.cta_text
+  assign cta_url = section.settings.cta_url
+  assign cta2_text = section.settings.cta2_text
+  assign cta2_url = section.settings.cta2_url
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+  assign text_align = section.settings.text_alignment | default: 'start'
+  assign show_scroll = section.settings.show_scroll_hint
+-%}
+
+<section class="hero" aria-label="{{ headline | escape }}">
+
+  {%- comment -%} Background media {%- endcomment -%}
+  <div class="hero__media" aria-hidden="true">
+    {%- if hero_video != blank -%}
+      <video
+        src="{{ hero_video }}"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+        poster="{{ hero_image | image_url: width: 1800 }}"
+      ></video>
+    {%- elsif hero_image -%}
+      <img
+        src="{{ hero_image | image_url: width: 1800 }}"
+        srcset="
+          {{ hero_image | image_url: width: 800 }} 800w,
+          {{ hero_image | image_url: width: 1200 }} 1200w,
+          {{ hero_image | image_url: width: 1800 }} 1800w
+        "
+        sizes="100vw"
+        alt="{{ hero_image.alt | default: headline | escape }}"
+        loading="eager"
+        fetchpriority="high"
+        width="1800"
+        height="900"
+      >
+    {%- else -%}
+      {%- comment -%}
+        TODO: Replace with a real hero image from your media library.
+        Placeholder: basketball player in action on dark court.
+        Suggested Unsplash query: "basketball player jumping dark court action"
+        URL example: https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1800&q=85
+      {%- endcomment -%}
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#0A0A0A 0%,#1A1A1A 50%,#0D0D0D 100%);"></div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Dark overlay {%- endcomment -%}
+  <div class="hero__overlay" style="opacity: {{ overlay_opacity }};"></div>
+
+  {%- comment -%} Content {%- endcomment -%}
+  <div class="container">
+    <div class="hero__content" style="text-align: {{ text_align }};">
+
+      {%- if section.settings.label != blank -%}
+        <p class="hero__label">{{ section.settings.label }}</p>
+      {%- endif -%}
+
+      {%- if headline != blank -%}
+        <h1 class="hero__headline">{{ headline }}</h1>
+      {%- endif -%}
+
+      {%- if subheadline != blank -%}
+        <p class="hero__subheadline">{{ subheadline }}</p>
+      {%- endif -%}
+
+      {%- if cta_text != blank or cta2_text != blank -%}
+        <div class="hero__actions">
+          {%- if cta_text != blank -%}
+            <a href="{{ cta_url | default: routes.root_url }}" class="btn btn--primary btn--lg">
+              {{ cta_text }}
+            </a>
+          {%- endif -%}
+          {%- if cta2_text != blank -%}
+            <a href="{{ cta2_url | default: routes.root_url }}" class="btn btn--ghost btn--lg">
+              {{ cta2_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+  {%- comment -%} Scroll hint {%- endcomment -%}
+  {%- if show_scroll -%}
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span>{{ 'hero.scroll_hint' | t }}</span>
+      {%- render 'icon-arrow', direction: 'down' -%}
+    </div>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "limit": 1,
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "תמונת רקע"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "וידאו רקע (MP4 URL)",
+      "info": "אם מולא — הוידאו יחליף את התמונה"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "עוצמת אוברליי כהה (%)",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 55
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "תווית (מעל הכותרת)",
+      "default": "קולקציית קיץ 2026"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "כותרת ראשית",
+      "default": "השדרוג הבא של המשחק שלך"
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "תת-כותרת",
+      "default": "ציוד קומפרשן ונעליים שנבחרו על ידי ספורטאים ברמה עולמית"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "כפתור ראשי — טקסט",
+      "default": "לרכישה"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "כפתור ראשי — קישור"
+    },
+    {
+      "type": "text",
+      "id": "cta2_text",
+      "label": "כפתור משני — טקסט",
+      "default": "גלה את הקולקציה"
+    },
+    {
+      "type": "url",
+      "id": "cta2_url",
+      "label": "כפתור משני — קישור"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "יישור טקסט",
+      "options": [
+        { "value": "start", "label": "ימין (ברירת מחדל RTL)" },
+        { "value": "center", "label": "מרכז" },
+        { "value": "end", "label": "שמאל" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_hint",
+      "label": "הצג אינדיקטור גלילה",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

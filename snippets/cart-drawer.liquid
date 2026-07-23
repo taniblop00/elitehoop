@@ -1,0 +1,133 @@
+{%- comment -%}
+  cart-drawer.liquid
+  AJAX cart drawer — slides in from the left (RTL start side)
+  Controlled by CartDrawer JS object in theme.js
+{%- endcomment -%}
+
+{%- liquid
+  assign free_shipping_threshold = settings.free_shipping_threshold | times: 100
+  assign cart_total = cart.total_price
+  assign shipping_pct = cart_total | times: 100 | divided_by: free_shipping_threshold
+  if shipping_pct > 100
+    assign shipping_pct = 100
+  endif
+-%}
+
+{%- comment -%} Overlay {%- endcomment -%}
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+{%- comment -%} Drawer {%- endcomment -%}
+<div
+  class="cart-drawer"
+  id="cart-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'cart.title' | t }}"
+>
+  {%- comment -%} Header {%- endcomment -%}
+  <div class="cart-drawer__header">
+    <div>
+      <span class="cart-drawer__title">{{ 'cart.title' | t }}</span>
+      <span class="cart-drawer__count js-cart-count-label">({{ cart.item_count }})</span>
+    </div>
+    <button
+      class="icon-btn js-cart-close"
+      aria-label="{{ 'general.close' | t }}"
+    >
+      {%- render 'icon-close' -%}
+    </button>
+  </div>
+
+  {%- comment -%} Shipping progress bar {%- endcomment -%}
+  <div class="cart-shipping-bar">
+    {%- if cart_total >= free_shipping_threshold -%}
+      <p class="cart-shipping-bar__text"><strong>{{ 'cart.free_shipping_reached' | t }}</strong></p>
+    {%- else -%}
+      {%- assign remaining = free_shipping_threshold | minus: cart_total | money -%}
+      <p class="cart-shipping-bar__text">
+        עוד <strong>{{ remaining }}</strong> למשלוח חינם
+      </p>
+    {%- endif -%}
+    <div class="cart-shipping-bar__track">
+      <div class="cart-shipping-bar__fill" style="width: {{ shipping_pct }}%;"></div>
+    </div>
+  </div>
+
+  {%- comment -%} Empty state {%- endcomment -%}
+  <div class="cart-drawer__empty"{% if cart.item_count > 0 %} hidden{% endif %}>
+    <svg class="cart-drawer__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    <p class="cart-drawer__empty-title">{{ 'cart.empty' | t }}</p>
+    <p class="cart-drawer__empty-text">הוסף מוצרים כדי להתחיל</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary btn--sm">
+      {{ 'cart.empty_cta' | t }}
+    </a>
+  </div>
+
+  {%- comment -%} Items {%- endcomment -%}
+  <div class="cart-drawer__items" id="cart-drawer-items">
+    {%- for item in cart.items -%}
+      <div class="cart-item" data-key="{{ item.key }}">
+        <a href="{{ item.url }}" tabindex="-1">
+          <img
+            class="cart-item__img"
+            src="{{ item.image | image_url: width: 160 }}"
+            alt="{{ item.product.title | escape }}"
+            width="80"
+            height="80"
+            loading="lazy"
+          >
+        </a>
+        <div class="cart-item__info">
+          <a href="{{ item.url }}" class="cart-item__name">{{ item.product.title }}</a>
+          <div class="cart-item__meta">
+            {%- if item.variant.title != 'Default Title' -%}
+              <span>{{ 'cart.size_label' | t }} {{ item.variant.title }}</span>
+            {%- endif -%}
+          </div>
+          <div class="cart-item__actions">
+            <div class="qty-control">
+              <button
+                class="qty-btn js-qty-btn"
+                data-line="{{ forloop.index }}"
+                data-delta="-1"
+                aria-label="{{ 'cart.decrease' | t }}"
+              >−</button>
+              <span class="qty-value">{{ item.quantity }}</span>
+              <button
+                class="qty-btn js-qty-btn"
+                data-line="{{ forloop.index }}"
+                data-delta="1"
+                aria-label="{{ 'cart.increase' | t }}"
+              >+</button>
+            </div>
+            <span class="price">{{ item.line_price | money }}</span>
+            <button
+              class="cart-item__remove js-cart-remove"
+              data-line="{{ forloop.index }}"
+              aria-label="{{ 'cart.remove' | t }}: {{ item.product.title | escape }}"
+            >{{ 'cart.remove' | t }}</button>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} Footer {%- endcomment -%}
+  <div class="cart-drawer__footer"{% if cart.item_count == 0 %} hidden{% endif %}>
+    <div class="cart-drawer__subtotal">
+      <span class="cart-drawer__subtotal-label">{{ 'cart.subtotal' | t }}</span>
+      <span class="cart-drawer__subtotal-value">{{ cart.total_price | money }}</span>
+    </div>
+    <p class="cart-drawer__note">{{ 'cart.shipping_note' | t }}</p>
+    <a href="{{ routes.checkout_url }}" class="btn btn--primary btn--full btn--lg" id="cart-checkout-btn">
+      {{ 'cart.checkout' | t }}
+    </a>
+    <button class="btn btn--secondary btn--full js-cart-close">
+      {{ 'cart.continue_shopping' | t }}
+    </button>
+  </div>
+</div>

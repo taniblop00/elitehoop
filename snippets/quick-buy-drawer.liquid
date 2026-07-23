@@ -1,0 +1,35 @@
+{%- comment -%}
+  quick-buy-drawer.liquid
+  Slides in from the right (RTL end side).
+  Populated by JS (QuickBuy.open()) — body is dynamic.
+{%- endcomment -%}
+
+<div class="quick-buy-overlay" id="quick-buy-overlay" aria-hidden="true"></div>
+
+<div
+  class="quick-buy-drawer"
+  id="quick-buy-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'quick_buy.title' | t }}"
+>
+  <div class="quick-buy-drawer__header">
+    <span class="quick-buy-drawer__title">{{ 'quick_buy.title' | t }}</span>
+    <button class="icon-btn js-quick-buy-close" aria-label="{{ 'general.close' | t }}">
+      {%- render 'icon-close' -%}
+    </button>
+  </div>
+
+  <div class="quick-buy-drawer__body" id="quick-buy-body">
+    {%- comment -%} Populated by JS {%- endcomment -%}
+  </div>
+
+  <div class="quick-buy-drawer__footer">
+    <button class="btn btn--primary btn--full btn--lg js-quick-buy-atc">
+      {{ 'quick_buy.add_to_cart' | t }}
+    </button>
+    <a href="#" class="quick-buy-drawer__view-link" id="quick-buy-view-link">
+      {{ 'quick_buy.view_product' | t }}
+    </a>
+  </div>
+</div>

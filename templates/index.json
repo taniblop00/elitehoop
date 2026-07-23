@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "urgency-banner": {
+      "type": "urgency-banner",
+      "settings": {}
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "headline": "השדרוג הבא של המשחק שלך",
+        "subheadline": "ציוד קומפרשן ונעליים שנבחרו על ידי ספורטאים ברמה עולמית",
+        "cta_text": "לרכישה",
+        "cta_url": "/collections/all",
+        "cta2_text": "גלה את הקולקציה",
+        "cta2_url": "/collections/new-arrivals",
+        "label": "קולקציית קיץ 2026",
+        "overlay_opacity": 55,
+        "show_scroll_hint": true
+      }
+    },
+    "trust-bar": {
+      "type": "trust-bar",
+      "settings": {}
+    },
+    "top-compression": {
+      "type": "featured-collection-row",
+      "settings": {
+        "title": "קומפרשן עליון",
+        "collection": "compression-tops",
+        "products_to_show": 8,
+        "show_view_all": true
+      }
+    },
+    "bottom-compression": {
+      "type": "featured-collection-row",
+      "settings": {
+        "title": "קומפרשן תחתון",
+        "collection": "compression-bottoms",
+        "products_to_show": 8,
+        "show_view_all": true
+      }
+    },
+    "story-banner": {
+      "type": "story-banner",
+      "settings": {
+        "label": "הסיפור שלנו",
+        "headline": "נבנה לשחקנים, לא לצפיינים",
+        "body": "EliteHooper נוסדה על ידי שחקני כדורסל שלא מצאו בשוק ציוד שמצדיק את הרמה שלהם. אנחנו מייצרים ובוחרים רק ציוד שעומד בתנאי המשחק הכי קשים — מהרחוב ועד האולם.",
+        "cta_text": "קרא את הסיפור שלנו",
+        "cta_url": "/pages/our-story",
+        "image_position": "left"
+      }
+    },
+    "shoes": {
+      "type": "featured-collection-row",
+      "settings": {
+        "title": "הנעלה מקצועית",
+        "collection": "basketball-shoes",
+        "products_to_show": 8,
+        "show_view_all": true
+      }
+    },
+    "accessories": {
+      "type": "featured-collection-row",
+      "settings": {
+        "title": "אביזרים אלית",
+        "collection": "accessories",
+        "products_to_show": 8,
+        "show_view_all": true
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "title": "מה אומרים עלינו",
+        "subtitle": "ספורטאים אמיתיים. תוצאות אמיתיות."
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "name": "יואב כהן",
+            "rating": 5,
+            "quote": "הקומפרשן הכי טוב שלבשתי. תומך מושלם בזמן משחק ושומר חום בחורף. אני לא חוזר לשום דבר אחר."
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "name": "מאיה לוי",
+            "rating": 5,
+            "quote": "קיבלתי את הנעליים תוך 3 ימים. האיכות מדהימה, הגריפ על הפרקט מושלם. מומלץ בחום לכל שחקן רציני."
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "name": "אורי ברק",
+            "rating": 5,
+            "quote": "כבר הזמנה שלישית מEliteHooper. השילוב של עיצוב ואיכות לא מצאתי בשום מקום אחר בישראל."
+          }
+        }
+      },
+      "blocks_order": ["review-1", "review-2", "review-3"]
+    },
+    "ugc-grid": {
+      "type": "instagram-ugc-grid",
+      "settings": {}
+    },
+    "newsletter-section": {
+      "type": "newsletter-popup",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "urgency-banner",
+    "hero",
+    "trust-bar",
+    "top-compression",
+    "bottom-compression",
+    "story-banner",
+    "shoes",
+    "accessories",
+    "testimonials",
+    "ugc-grid",
+    "newsletter-section"
+  ]
+}

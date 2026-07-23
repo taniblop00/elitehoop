@@ -1,0 +1,52 @@
+{%- comment -%}
+  mega-menu.liquid
+  Full mega-menu panel with columns + promo image.
+  Usage: {% render 'mega-menu', link: linklists.main-menu.links[0] %}
+{%- endcomment -%}
+
+{%- if link.links.size > 0 -%}
+  <div class="mega-menu" role="region" aria-label="{{ link.title }}">
+    {%- comment -%} Build columns of sub-links {%- endcomment -%}
+    {%- assign col_size = 3 -%}
+    {%- assign links_per_col = link.links.size | divided_by: col_size | ceil -%}
+
+    {%- for i in (0..2) -%}
+      {%- assign start = i | times: links_per_col -%}
+      {%- assign end_idx = start | plus: links_per_col | minus: 1 -%}
+      {%- if start >= link.links.size -%}{%- break -%}{%- endif -%}
+
+      <div class="mega-menu__column">
+        {%- if forloop.first -%}
+          <p class="mega-menu__heading">{{ link.title }}</p>
+        {%- endif -%}
+        <ul class="mega-menu__list" role="list">
+          {%- for j in (start..end_idx) -%}
+            {%- if j >= link.links.size -%}{%- break -%}{%- endif -%}
+            {%- assign sub = link.links[j] -%}
+            <li>
+              <a href="{{ sub.url }}" class="mega-menu__link">{{ sub.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+
+    {%- comment -%} Promo image column — TODO: connect to metafield or block image {%- endcomment -%}
+    <div class="mega-menu__promo">
+      {%- comment -%}
+        TODO: Replace with real collection image.
+        Example using collection featured image:
+        {% assign promo_collection = collections[link.handle] %}
+        <img src="{{ promo_collection.image | image_url: width: 400 }}" alt="{{ link.title }}" loading="lazy">
+      {%- endcomment -%}
+      <img
+        src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80"
+        alt="{{ link.title }}"
+        loading="lazy"
+        width="200"
+        height="280"
+      >
+      <span class="mega-menu__promo-label">{{ link.title }}</span>
+    </div>
+  </div>
+{%- endif -%}

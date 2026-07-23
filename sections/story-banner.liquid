@@ -1,0 +1,121 @@
+{%- comment -%}
+  story-banner.liquid
+  Split layout: image + brand text. Scroll-reveal on text side.
+{%- endcomment -%}
+
+{%- liquid
+  assign banner_label = section.settings.label
+  assign headline = section.settings.headline
+  assign body_text = section.settings.body
+  assign cta_text = section.settings.cta_text
+  assign cta_url = section.settings.cta_url
+  assign image = section.settings.image
+  assign image_position = section.settings.image_position | default: 'left'
+-%}
+
+<section class="story-banner reveal" id="story-{{ section.id }}" aria-label="{{ headline | escape }}">
+
+  {%- comment -%} Image side — order depends on image_position {%- endcomment -%}
+  <div class="story-banner__media" {% if image_position == 'right' %}style="order:2;"{% endif %}>
+    {%- if image -%}
+      <img
+        src="{{ image | image_url: width: 900 }}"
+        srcset="
+          {{ image | image_url: width: 600 }} 600w,
+          {{ image | image_url: width: 900 }} 900w
+        "
+        sizes="50vw"
+        alt="{{ image.alt | default: headline | escape }}"
+        loading="lazy"
+        width="900"
+        height="1100"
+      >
+    {%- else -%}
+      {%- comment -%}
+        TODO: Add a brand image here — basketball player, team training, etc.
+        Suggested Unsplash: "basketball streetball court night action"
+        e.g. https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=900&q=85
+      {%- endcomment -%}
+      <div style="width:100%;height:100%;min-height:400px;background:linear-gradient(160deg,#111 0%,#1A1A1A 100%);display:flex;align-items:center;justify-content:center;">
+        <span style="color:rgba(255,255,255,0.15);font-family:var(--font-heading);font-size:1rem;font-weight:700;letter-spacing:0.1em;">
+          TODO: הוסף תמונה כאן
+        </span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Text side {%- endcomment -%}
+  <div class="story-banner__content" {% if image_position == 'right' %}style="order:1;"{% endif %}>
+    {%- if banner_label != blank -%}
+      <p class="story-banner__label">{{ banner_label }}</p>
+    {%- endif -%}
+    <h2 class="story-banner__headline">{{ headline }}</h2>
+    {%- if body_text != blank -%}
+      <div class="story-banner__body">{{ body_text }}</div>
+    {%- endif -%}
+    {%- if cta_text != blank -%}
+      <a href="{{ cta_url | default: '/pages/our-story' }}" class="btn btn--ghost">
+        {{ cta_text }}
+      </a>
+    {%- endif -%}
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "באנר סיפור מותג",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "תמונה"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "מיקום תמונה",
+      "options": [
+        { "value": "left", "label": "שמאל" },
+        { "value": "right", "label": "ימין" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "תווית",
+      "default": "הסיפור שלנו"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "כותרת",
+      "default": "נבנה לשחקנים, לא לצפיינים"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "טקסט",
+      "default": "EliteHooper נוסדה על ידי שחקני כדורסל שלא מצאו בשוק ציוד שמצדיק את הרמה שלהם. אנחנו מייצרים ובוחרים רק ציוד שעומד בתנאי המשחק הכי קשים — מהרחוב ועד האולם."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "כפתור — טקסט",
+      "default": "קרא את הסיפור שלנו"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "כפתור — קישור"
+    }
+  ],
+  "presets": [
+    {
+      "name": "באנר סיפור מותג"
+    }
+  ]
+}
+{% endschema %}

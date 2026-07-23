@@ -1,0 +1,66 @@
+{%- comment -%}
+  color-swatch.liquid
+  Renders a color swatch circle (clickable, with image swap).
+  Usage: {% render 'color-swatch', option: option, product: product %}
+{%- endcomment -%}
+
+{%- for value in option.values -%}
+  {%- liquid
+    assign swatch_available = false
+    for variant in product.variants
+      if variant.option1 == value or variant.option2 == value or variant.option3 == value
+        if variant.available
+          assign swatch_available = true
+        endif
+        assign swatch_image = variant.featured_image | image_url: width: 400
+        assign swatch_image2 = variant.featured_image | image_url: width: 400
+      endif
+    endfor
+
+    assign color_lower = value | downcase | replace: ' ', '-' | replace: '/', '-'
+    assign swatch_hex = ''
+    case color_lower
+      when 'שחור', 'black'
+        assign swatch_hex = '#0A0A0A'
+      when 'לבן', 'white'
+        assign swatch_hex = '#F5F5F0'
+      when 'אפור', 'gray', 'grey'
+        assign swatch_hex = '#6B6B6B'
+      when 'אדום', 'red'
+        assign swatch_hex = '#E8332A'
+      when 'כחול', 'blue'
+        assign swatch_hex = '#1A56DB'
+      when 'ירוק', 'green'
+        assign swatch_hex = '#16A34A'
+      when 'צהוב', 'yellow'
+        assign swatch_hex = '#EAB308'
+      when 'כתום', 'orange'
+        assign swatch_hex = '#EA580C'
+      when 'סגול', 'purple'
+        assign swatch_hex = '#7C3AED'
+      when 'ורוד', 'pink'
+        assign swatch_hex = '#DB2777'
+      when 'חום', 'brown'
+        assign swatch_hex = '#92400E'
+      when 'זהב', 'gold'
+        assign swatch_hex = '#CA8A04'
+      when 'כסף', 'silver'
+        assign swatch_hex = '#9CA3AF'
+      when 'נייבי', 'navy'
+        assign swatch_hex = '#1E3A5F'
+      else
+        assign swatch_hex = '#CCCCCC'
+    endcase
+  -%}
+
+  <button
+    class="color-swatch js-card-swatch{% unless swatch_available %} is-disabled{% endunless %}"
+    style="background-color: {{ swatch_hex }};"
+    data-value="{{ value | escape }}"
+    data-image="{{ swatch_image }}"
+    data-image2="{{ swatch_image2 }}"
+    title="{{ value | escape }}"
+    aria-label="{{ value | escape }}{% unless swatch_available %} — {{ 'product_card.sold_out' | t }}{% endunless %}"
+    {% unless swatch_available %}disabled aria-disabled="true"{% endunless %}
+  ></button>
+{%- endfor -%}

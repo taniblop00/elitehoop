@@ -1,0 +1,28 @@
+{%- comment -%}
+  page-main.liquid
+  Generic page renderer — outputs page.content with rich Shopify editor support.
+{%- endcomment -%}
+
+<section class="section">
+  <div class="container container--narrow">
+    <h1 style="margin-block-end:24px;font-size:clamp(1.75rem,3vw,3rem);">{{ page.title }}</h1>
+    {%- if page.content != blank -%}
+      <div class="rte" style="font-size:1.0625rem;line-height:1.8;color:var(--color-text-secondary);">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "תוכן עמוד",
+  "limit": 1,
+  "settings": [],
+  "presets": [
+    {
+      "name": "תוכן עמוד"
+    }
+  ]
+}
+{% endschema %}
