@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ניהול החנות — EliteHooper™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+<div class="admin">
+  <aside class="side" id="side">
+    <div class="side-logo">ELITE<span>HOOPER</span> · ניהול</div>
+    <nav class="side-nav" id="side-nav"></nav>
+    <div class="side-foot">
+      השינויים נשמרים בדפדפן הזה.<br>
+      לפרסום קבוע — ייצא קובץ גיבוי מלשונית "ייצוא / גיבוי".
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="b b-ghost b-sm mobile-note" id="menu-toggle">☰ תפריט</button>
+        <h1 id="page-title">כללי</h1>
+      </div>
+      <div class="top-actions">
+        <span class="saved-dot" id="saved-dot"><span class="d"></span><span id="saved-txt">הכל שמור</span></span>
+        <a class="b b-ghost b-sm" href="index.html" target="_blank">👁 צפה באתר</a>
+        <button class="b b-primary b-sm" id="save-btn">💾 שמור שינויים</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="modal-ov"><div class="modal" id="modal"></div></div>
+<div class="a-toast" id="a-toast"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
